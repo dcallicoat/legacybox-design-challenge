@@ -106,7 +106,11 @@ export default function VideoModal({ video, initialMode, onClose, onSave, onAppr
           onSubmit={(e) => {
             e.preventDefault()
             const info = { title: form.title.trim() || video.title, year: form.year.trim(), description: form.description.trim() }
-            mode === 'approve' ? onApprove(info) : onSave(info)
+            if (mode === 'approve') return onApprove(info)
+            // Edit opened from the view modal returns to the view; opened directly, it closes.
+            const backToView = initialMode === 'play'
+            onSave(info, { keepOpen: backToView })
+            if (backToView) setMode('play')
           }}
         >
           <div className="mt-[20px] grid grid-cols-2 gap-x-[14px] max-w-[804px] max-md:grid-cols-1 max-md:gap-y-[14px]">

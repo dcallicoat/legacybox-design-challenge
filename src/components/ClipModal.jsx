@@ -52,7 +52,13 @@ export default function ClipModal({ video, clip, initialMode, draft, onClose, on
       if (changed) status = 'edited'
       else if (clip.status === 'suggested') status = 'approved'
     }
-    onSave({ ...patch, status })
+    // Edit opened from the view modal returns to the view; opened directly (or approving), it closes.
+    const backToView = mode === 'edit' && initialMode === 'play'
+    onSave({ ...patch, status }, { keepOpen: backToView })
+    if (backToView) {
+      setMode('play')
+      player.seek(patch.start)
+    }
   }
 
   return (

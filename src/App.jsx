@@ -218,10 +218,10 @@ export default function App() {
             dispatch({ type: 'toggleSensitive', videoId: video.id })
             say(`${video.title} ${video.sensitive ? 'is no longer' : 'marked as'} a sensitive video.`)
           }}
-          onSave={(info) => {
+          onSave={(info, { keepOpen } = {}) => {
             dispatch({ type: 'updateVideo', videoId: video.id, info })
             say(`${info.title} info saved.`)
-            close()
+            if (!keepOpen) close()
           }}
           onApprove={(info) => {
             dispatch({ type: 'approveVideo', videoId: video.id, info })
@@ -245,10 +245,10 @@ export default function App() {
           clip={clip}
           initialMode={modal.mode}
           onClose={close}
-          onSave={(patch) => {
+          onSave={(patch, { keepOpen } = {}) => {
             dispatch({ type: 'updateClip', videoId: video.id, clipId: clip.id, patch })
             say(`Clip “${patch.title}” ${patch.status === 'approved' ? 'approved' : 'saved'}.`)
-            close()
+            if (!keepOpen) close()
           }}
           draft={modal.draft}
           // One modal at a time: close the approval modal and hold the ignore
