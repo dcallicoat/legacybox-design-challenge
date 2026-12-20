@@ -15,7 +15,7 @@ npm run build    # static output in dist/ (Vercel: framework preset "Vite")
 
 1. Every tape starts in the **New video** state (yellow overlay). Tape 4 is still being processed by the AI; tape 5 has no suggestions.
 2. **Review Suggested Information** opens the Approve Video Info modal, which shows how sure the AI is about the year and description. **Save & Approve** switches the card to the basic state and opens its clips. **Approve Later** leaves it as new.
-3. Clip rows show their state: *Suggested – NN% sure* · *Approved* (approved with no changes) · *Edited* (title or endpoints changed) · *User generated* · *Hidden / Ignored* (collapsed, with Show / Restore).
+3. Clip rows show their state: *Suggested – NN% sure* · *Approved* (approved with no changes) · *Edited* (title or endpoints changed) · *User generated* · *Hidden* (collapsed, with Show). **Ignore** (on the card or in the approval modal) asks to confirm, then removes the clip for good; the video itself is untouched.
 4. Clip modals show a window around the clip (1.5× the clip length on each side), so the endpoints can be adjusted on long tapes. You can drag the green start/end handles and the red playhead, or move them with the arrow keys (1 s steps) and PageUp/PageDown (10 s steps).
 5. **Start New Clip** in the Play Video modal starts recording at the playhead. **Stop New Clip** sets the end point, and you can still adjust both ends before saving.
 

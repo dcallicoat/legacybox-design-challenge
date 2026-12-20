@@ -77,7 +77,6 @@ export function buildVideos() {
             // suggested | approved | edited | user
             status: 'suggested',
             hidden: false,
-            ignored: false,
           }
         })
         .sort((a, b) => a.start - b.start),

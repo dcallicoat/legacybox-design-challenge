@@ -67,21 +67,19 @@ function ClipRow({ clip, onAction }) {
   )
 }
 
-/** Collapsed line for hidden or ignored clips, with a link-style restore. */
+/** Collapsed line for a hidden clip, with a link-style Show. */
 function CollapsedClip({ clip, onAction }) {
   const kind = clip.status === 'user' ? 'Your Clip' : 'Suggested Clip'
-  const state = clip.ignored ? 'Ignored' : 'Hidden'
   return (
     <li className="text-[15px] leading-[17px]">
-      <span className="font-bold">{kind}</span> ({state})  -  <span className="font-bold">{clip.title}</span>{' '}
-      {range(clip)}
+      <span className="font-bold">{kind}</span> (Hidden)  -  <span className="font-bold">{clip.title}</span> {range(clip)}
       <button
         type="button"
         className="ml-[14px] text-[14px] text-[#0B6FA4] underline cursor-pointer"
-        aria-label={`${clip.ignored ? 'Restore' : 'Show'} clip: ${clip.title}`}
-        onClick={() => onAction(clip.ignored ? 'restore' : 'show', clip)}
+        aria-label={`Show clip: ${clip.title}`}
+        onClick={() => onAction('show', clip)}
       >
-        {clip.ignored ? 'Restore' : 'Show'}
+        Show
       </button>
     </li>
   )
@@ -97,9 +95,9 @@ function ReviewableCard({ video, expanded, onToggle, onAction, toggleRef }) {
   const headingId = useId()
   const isNew = video.status === 'new'
   const locked = isNew
-  const visible = video.clips.filter((c) => !c.hidden && !c.ignored)
-  const collapsed = video.clips.filter((c) => c.hidden || c.ignored)
-  const toReview = video.clips.filter((c) => c.status === 'suggested' && !c.ignored).length
+  const visible = video.clips.filter((c) => !c.hidden)
+  const collapsed = video.clips.filter((c) => c.hidden)
+  const toReview = video.clips.filter((c) => c.status === 'suggested').length
   const hasClips = video.clips.length > 0
   const meta = [formatDuration(video.length), video.year].filter(Boolean).join('    ')
 

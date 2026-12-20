@@ -19,6 +19,8 @@ function reducer(state, a) {
       return { ...state, videos: mapVideo((v) => ({ ...v, sensitive: !v.sensitive })) }
     case 'toggleExpanded':
       return { ...state, expandedId: state.expandedId === a.videoId ? null : a.videoId }
+    case 'removeClip':
+      return { ...state, videos: mapVideo((v) => ({ ...v, clips: v.clips.filter((c) => c.id !== a.clipId) })) }
     case 'updateClip':
       return { ...state, videos: mapClip((c) => ({ ...c, ...a.patch })) }
     case 'addClip':
@@ -27,7 +29,7 @@ function reducer(state, a) {
         expandedId: a.videoId,
         videos: mapVideo((v) => ({
           ...v,
-          clips: [...v.clips, { ...a.clip, id: `${v.id}-user-${Date.now()}`, status: 'user', confidence: 1, hidden: false, ignored: false }].sort(
+          clips: [...v.clips, { ...a.clip, id: `${v.id}-user-${Date.now()}`, status: "user", confidence: 1, hidden: false }].sort(
             (x, y) => x.start - y.start,
           ),
         })),
@@ -138,15 +140,16 @@ export default function App() {
         return say(`${v.title} ${v.sensitive ? 'is no longer' : 'marked as'} a sensitive video.`)
       case 'share':
         return open('share')
-      case 'hide':
-      case 'show':
       case 'ignore':
-      case 'restore': {
-        const patch = { hide: { hidden: true }, show: { hidden: false }, ignore: { ignored: true }, restore: { ignored: false } }[action]
+        // Removing is permanent, so confirm first (no draft: Cancel just closes).
+        return setModal({ kind: 'confirmIgnore', videoId: v.id, clipId: c.id })
+      case 'hide':
+      case 'show': {
+        const patch = { hide: { hidden: true }, show: { hidden: false } }[action]
         dispatch({ type: 'updateClip', videoId: v.id, clipId: c.id, patch })
         // The row's button disappears; keep focus on the card's toggle.
         requestAnimationFrame(() => toggleRefs.current[v.id]?.focus())
-        return say(`Clip “${c.title}” ${{ hide: 'hidden', show: 'shown', ignore: 'ignored', restore: 'restored' }[action]}.`)
+        return say(`Clip “${c.title}” ${action === 'hide' ? 'hidden' : 'shown'}.`)
       }
     }
   }
@@ -259,9 +262,12 @@ export default function App() {
           title="Remove this suggested clip?"
           message="This will remove the suggested clip but will not affect your video.  Your video remains safe."
           confirmLabel="Remove"
-          onCancel={() => setModal({ kind: 'clip', mode: 'approve', videoId: video.id, clipId: clip.id, draft: modal.draft })}
+          // From the approval modal, Cancel brings it back with unsaved edits; from the card it just closes.
+          onCancel={() =>
+            modal.draft ? setModal({ kind: 'clip', mode: 'approve', videoId: video.id, clipId: clip.id, draft: modal.draft }) : close()
+          }
           onConfirm={() => {
-            dispatch({ type: 'updateClip', videoId: video.id, clipId: clip.id, patch: { ignored: true } })
+            dispatch({ type: 'removeClip', videoId: video.id, clipId: clip.id })
             say(`Clip “${clip.title}” removed.`)
             pendingFocus.current = video.id
             close()
