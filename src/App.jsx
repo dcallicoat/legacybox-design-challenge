@@ -4,6 +4,7 @@ import VideoCard from './components/VideoCard'
 import VideoModal from './components/VideoModal'
 import ClipModal from './components/ClipModal'
 import ShareModal from './components/ShareModal'
+import ConfirmDialog from './components/ConfirmDialog'
 import { buildVideos, family } from './data/videos'
 
 function reducer(state, a) {
@@ -246,15 +247,27 @@ export default function App() {
             say(`Clip “${patch.title}” ${patch.status === 'approved' ? 'approved' : 'saved'}.`)
             close()
           }}
-          onIgnore={() => {
+          draft={modal.draft}
+          // One modal at a time: close the approval modal and hold the ignore
+          // until the user confirms. Cancel brings the approval modal back.
+          onIgnore={(draft) => setModal({ kind: 'confirmIgnore', videoId: video.id, clipId: clip.id, draft })}
+        />
+      )}
+
+      {modal?.kind === 'confirmIgnore' && video && clip && (
+        <ConfirmDialog
+          title="Remove this suggested clip?"
+          message="This will remove the suggested clip but will not affect your video.  Your video remains safe."
+          confirmLabel="Remove"
+          onCancel={() => setModal({ kind: 'clip', mode: 'approve', videoId: video.id, clipId: clip.id, draft: modal.draft })}
+          onConfirm={() => {
             dispatch({ type: 'updateClip', videoId: video.id, clipId: clip.id, patch: { ignored: true } })
-            say(`Clip “${clip.title}” ignored.`)
+            say(`Clip “${clip.title}” removed.`)
             pendingFocus.current = video.id
             close()
           }}
         />
       )}
-
       {modal?.kind === 'share' && video && (
         <ShareModal
           video={video}
