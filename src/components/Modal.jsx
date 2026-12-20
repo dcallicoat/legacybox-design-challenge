@@ -9,6 +9,7 @@ let openCount = 0
 
 export default function Modal({ title, subtitle, onClose, children, initialFocusRef, width = 873, role }) {
   const ref = useRef(null)
+  const pressedBackdrop = useRef(false)
   const titleId = useId()
   const descId = useId()
 
@@ -39,8 +40,13 @@ export default function Modal({ title, subtitle, onClose, children, initialFocus
         // Stacked dialogs: React propagates the inner dialog's cancel to the outer one.
         if (e.target === ref.current) onClose()
       }}
+      onPointerDown={(e) => {
+        pressedBackdrop.current = e.target === ref.current
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose()
+        // Close only when the press both started and ended on the backdrop, so a
+        // text-selection drag that ends outside the modal doesn't discard edits.
+        if (e.target === ref.current && pressedBackdrop.current) onClose()
       }}
       style={{ width }}
       className="m-auto p-0 max-w-[calc(100vw-24px)] max-h-[calc(100dvh-24px)] rounded-[14px] border border-[#797979] bg-white text-[#333] shadow-[5px_5px_5px_rgba(0,0,0,0.15)] backdrop:bg-black/50"
