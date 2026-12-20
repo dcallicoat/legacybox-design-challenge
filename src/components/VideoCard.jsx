@@ -16,6 +16,13 @@ const badge = {
   user: { border: 'border-transparent', bar: '', text: () => null },
 }
 
+const clipNote = (c) =>
+  ({
+    user: 'Clip you created.',
+    approved: 'Approved by user.',
+    edited: 'Approved - Edited',
+  })[c.status] ?? `AI found this moment, ${pct(c.confidence)} sure.`
+
 function ClipRow({ clip, onAction }) {
   const b = badge[clip.status]
   const label = b.text(clip)
@@ -26,7 +33,9 @@ function ClipRow({ clip, onAction }) {
           size={28}
           label={`Play clip: ${clip.title}`}
           onClick={() => onAction('play', clip)}
-          className="absolute left-1/2 -translate-x-1/2 top-[25px] max-md:top-[16px]"
+          className={`absolute left-1/2 -translate-x-1/2 ${
+            label ? 'top-[25px] max-md:top-[16px]' : 'top-1/2 -translate-y-1/2' // no label bar: centre it
+          }`}
         />
         {label && (
           <span className={`absolute left-0 right-0 bottom-0 h-[21px] -mx-[2px] -mb-[2px] px-[6px] text-[11px] leading-[21px] whitespace-nowrap overflow-hidden ${b.bar}`}>
@@ -39,7 +48,7 @@ function ClipRow({ clip, onAction }) {
           <span className="font-bold">{clip.title}</span> <span className="whitespace-nowrap">{range(clip)}</span>
         </h4>
         <p className="mt-[6px] text-[15px] leading-[17px] text-[#5f5f5f]">
-          {clip.status === 'user' ? 'Clip you created.' : `AI found this moment, ${pct(clip.confidence)} sure.`}
+          {clipNote(clip)}
         </p>
         <div className="mt-auto pt-[10px] flex flex-wrap gap-[10px]">
           <Button className="w-[72px]" aria-label={`Share clip: ${clip.title}`} onClick={() => onAction('share', clip)}>
