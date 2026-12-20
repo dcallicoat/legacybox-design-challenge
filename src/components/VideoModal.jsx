@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import Modal, { Field, ModalActions, inputClass, textareaClass } from './Modal'
-import { Button } from './ui'
+import { Button, Checkbox } from './ui'
 import { ClipTimeline, ControlColumn, VideoScreen, VideoTimeline, usePlayback } from './player'
 import { formatTime, pct } from '../data/videos'
 
@@ -11,7 +11,7 @@ import { formatTime, pct } from '../data/videos'
  *  approve – Approve Video Info Modal (Approve Later / Save & Approve Information)
  *  create  – Create New Video Clip (entered from play via Start New Clip)
  */
-export default function VideoModal({ video, initialMode, onClose, onSave, onApprove, onCreateClip }) {
+export default function VideoModal({ video, initialMode, onClose, onSave, onApprove, onCreateClip, onToggleSensitive }) {
   const [mode, setMode] = useState(initialMode)
   const player = usePlayback({ max: video.length })
   const screenRef = useRef(null)
@@ -136,6 +136,12 @@ export default function VideoModal({ video, initialMode, onClose, onSave, onAppr
             />
           </Field>
           <ModalActions className="mt-[20px]">
+            {mode === 'approve' && (
+              <Button size="lg" className="w-[188px] mr-auto" aria-pressed={video.sensitive} onClick={onToggleSensitive}>
+                <Checkbox checked={video.sensitive} />
+                Sensitive video
+              </Button>
+            )}
             {mode === 'approve' ? (
               <>
                 <Button size="lg" className="w-[148px]" onClick={onClose}>

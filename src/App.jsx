@@ -3,6 +3,7 @@ import { Logo } from './components/ui'
 import VideoCard from './components/VideoCard'
 import VideoModal from './components/VideoModal'
 import ClipModal from './components/ClipModal'
+import ShareModal from './components/ShareModal'
 import { buildVideos, family } from './data/videos'
 
 function reducer(state, a) {
@@ -124,17 +125,18 @@ export default function App() {
     switch (action) {
       case 'review-info':
         return open('video', 'approve')
+      // A clip that hasn't been approved yet always goes through the approval modal.
       case 'play':
-        return c ? open('clip', 'play') : open('video', 'play')
+        return c ? open('clip', c.status === 'suggested' ? 'approve' : 'play') : open('video', 'play')
       case 'edit':
-        return c ? open('clip', 'edit') : open('video', 'edit')
+        return c ? open('clip', c.status === 'suggested' ? 'approve' : 'edit') : open('video', 'edit')
       case 'review':
         return open('clip', 'approve')
       case 'sensitive':
         dispatch({ type: 'toggleSensitive', videoId: v.id })
         return say(`${v.title} ${v.sensitive ? 'is no longer' : 'marked as'} a sensitive video.`)
       case 'share':
-        return showToast(`Share link for “${c ? c.title : v.title}” copied.`)
+        return open('share')
       case 'hide':
       case 'show':
       case 'ignore':
@@ -208,6 +210,10 @@ export default function App() {
           video={video}
           initialMode={modal.mode}
           onClose={close}
+          onToggleSensitive={() => {
+            dispatch({ type: 'toggleSensitive', videoId: video.id })
+            say(`${video.title} ${video.sensitive ? 'is no longer' : 'marked as'} a sensitive video.`)
+          }}
           onSave={(info) => {
             dispatch({ type: 'updateVideo', videoId: video.id, info })
             say(`${info.title} info saved.`)
@@ -244,6 +250,19 @@ export default function App() {
             dispatch({ type: 'updateClip', videoId: video.id, clipId: clip.id, patch: { ignored: true } })
             say(`Clip “${clip.title}” ignored.`)
             pendingFocus.current = video.id
+            close()
+          }}
+        />
+      )}
+
+      {modal?.kind === 'share' && video && (
+        <ShareModal
+          video={video}
+          clip={clip || null}
+          onClose={close}
+          onCopied={() => say('Link copied.')}
+          onShared={(names) => {
+            showToast(`Shared “${clip ? clip.title : video.title}” with ${names}.`)
             close()
           }}
         />

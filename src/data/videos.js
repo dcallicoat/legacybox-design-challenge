@@ -86,3 +86,9 @@ export function buildVideos() {
 }
 
 export const family = library.family
+
+/** "Maureen Brennan (Kate's mother, 78, watches on an iPad)" -> { name, detail } */
+export const invited = library.invited.map((s, i) => {
+  const m = s.match(/^([^(]+)\((.*)\)$/)
+  return { id: `person-${i}`, name: (m ? m[1] : s).trim(), detail: m ? m[2] : '' }
+})

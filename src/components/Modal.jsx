@@ -5,7 +5,9 @@ import { CloseX } from './ui'
  * Native <dialog> opened with showModal(): gives us a focus trap, Escape to
  * close and an inert page behind it for free. 873px wide per the design.
  */
-export default function Modal({ title, subtitle, onClose, children, initialFocusRef }) {
+let openCount = 0
+
+export default function Modal({ title, subtitle, onClose, children, initialFocusRef, width = 873, role }) {
   const ref = useRef(null)
   const titleId = useId()
   const descId = useId()
@@ -15,9 +17,11 @@ export default function Modal({ title, subtitle, onClose, children, initialFocus
     const opener = document.activeElement
     dialog.showModal()
     initialFocusRef?.current?.focus()
+    openCount += 1
     document.documentElement.classList.add('overflow-hidden')
     return () => {
-      document.documentElement.classList.remove('overflow-hidden')
+      openCount -= 1
+      if (openCount === 0) document.documentElement.classList.remove('overflow-hidden')
       if (dialog.open) dialog.close()
       // Return focus to whatever opened us, if it still exists.
       if (opener && document.contains(opener)) opener.focus()
@@ -27,16 +31,19 @@ export default function Modal({ title, subtitle, onClose, children, initialFocus
   return (
     <dialog
       ref={ref}
+      role={role}
       aria-labelledby={titleId}
       aria-describedby={subtitle ? descId : undefined}
       onCancel={(e) => {
         e.preventDefault()
-        onClose()
+        // Stacked dialogs: React propagates the inner dialog's cancel to the outer one.
+        if (e.target === ref.current) onClose()
       }}
       onClick={(e) => {
         if (e.target === ref.current) onClose()
       }}
-      className="m-auto p-0 w-[873px] max-w-[calc(100vw-24px)] max-h-[calc(100dvh-24px)] rounded-[14px] border border-[#797979] bg-white text-[#333] shadow-[5px_5px_5px_rgba(0,0,0,0.15)] backdrop:bg-black/50"
+      style={{ width }}
+      className="m-auto p-0 max-w-[calc(100vw-24px)] max-h-[calc(100dvh-24px)] rounded-[14px] border border-[#797979] bg-white text-[#333] shadow-[5px_5px_5px_rgba(0,0,0,0.15)] backdrop:bg-black/50"
     >
       <div className="relative pl-[25px] pr-[41px] pt-[20px] pb-[30px] max-md:px-[16px]">
         <div className="absolute right-[17px] top-[16px] max-md:right-[10px]">

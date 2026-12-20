@@ -43,3 +43,24 @@ main:focus {
   .sim-playing { animation: none; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Processing card: tape reels turn, scan line reads frames, a moment sparkles. */
+.tape-scan .reel { transform-box: fill-box; transform-origin: center; animation: reel-spin 1.6s linear infinite; }
+.tape-scan .scan { animation: scan-move 3.2s ease-in-out infinite; }
+.tape-scan .frame { animation: frame-mark 3.2s linear infinite; }
+.tape-scan .f1 { animation-delay: 0.53s; } .tape-scan .f2 { animation-delay: 1.07s; }
+.tape-scan .f3 { animation-delay: 1.6s; } .tape-scan .f4 { animation-delay: 2.13s; } .tape-scan .f5 { animation-delay: 2.67s; }
+.tape-scan .spark { transform-box: fill-box; transform-origin: center; animation: spark 3.2s ease-in-out infinite; }
+.progress-fill {
+  background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.25) 0 6px, transparent 6px 12px);
+  background-size: 17px 9px;
+  animation: progress-stripes 1s linear infinite;
+}
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+@keyframes scan-move { 0% { transform: translateX(0); } 50% { transform: translateX(119px); } 100% { transform: translateX(0); } }
+@keyframes frame-mark { 0%, 12% { fill: #F9DE00; } 22%, 100% { fill: #8a8a8a; } }
+@keyframes spark { 0%, 40% { opacity: 0; transform: scale(.4) rotate(0); } 55% { opacity: 1; transform: scale(1.15) rotate(45deg); } 75%, 100% { opacity: 0; transform: scale(.6) rotate(90deg); } }
+@keyframes progress-stripes { to { background-position: 17px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tape-scan *, .progress-fill { animation: none !important; }
+}

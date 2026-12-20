@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import Modal, { Field, ModalActions, inputClass } from './Modal'
 import { Button } from './ui'
+import ConfirmDialog from './ConfirmDialog'
 import { ClipTimeline, ControlColumn, VideoScreen, clipWindow, usePlayback } from './player'
 import { pct } from '../data/videos'
 
@@ -20,6 +21,7 @@ export default function ClipModal({ video, clip, initialMode, onClose, onSave, o
   const [mode, setMode] = useState(initialMode)
   const [range, setRange] = useState({ start: clip.start, end: clip.end })
   const [title, setTitle] = useState(clip.title)
+  const [confirmIgnore, setConfirmIgnore] = useState(false)
   const [windowStart, windowEnd] = useMemo(() => clipWindow(clip.start, clip.end, video.length), [clip, video.length])
   const player = usePlayback({
     min: windowStart,
@@ -98,7 +100,7 @@ export default function ClipModal({ video, clip, initialMode, onClose, onSave, o
           <ModalActions className="mt-[30px]">
             {mode === 'approve' ? (
               <>
-                <Button size="lg" className="w-[158px]" onClick={onIgnore}>
+                <Button size="lg" className="w-[158px]" onClick={() => setConfirmIgnore(true)}>
                   Ignore this clip
                 </Button>
                 <Button size="lg" variant="primary" type="submit" className="w-[196px]">
@@ -117,6 +119,15 @@ export default function ClipModal({ video, clip, initialMode, onClose, onSave, o
             )}
           </ModalActions>
         </form>
+      )}
+      {confirmIgnore && (
+        <ConfirmDialog
+          title="Remove this suggested clip?"
+          message="This will remove the suggested clip but will not affect your video.  Your video remains safe."
+          confirmLabel="Remove"
+          onCancel={() => setConfirmIgnore(false)}
+          onConfirm={onIgnore}
+        />
       )}
     </Modal>
   )

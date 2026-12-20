@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { Button, Checkbox, Chevron, PlayToggle } from './ui'
 import { formatDuration, formatTime, pct } from '../data/videos'
+import ProcessingCard from './ProcessingCard'
 
 const range = (c) => `(${formatTime(c.start)} - ${formatTime(c.end)})`
 
@@ -86,12 +87,16 @@ function CollapsedClip({ clip, onAction }) {
   )
 }
 
-export default function VideoCard({ video, expanded, onToggle, onAction, toggleRef }) {
+export default function VideoCard(props) {
+  if (props.video.status === 'processing') return <ProcessingCard {...props} />
+  return <ReviewableCard {...props} />
+}
+
+function ReviewableCard({ video, expanded, onToggle, onAction, toggleRef }) {
   const regionId = useId()
   const headingId = useId()
   const isNew = video.status === 'new'
-  const processing = video.status === 'processing'
-  const locked = isNew || processing
+  const locked = isNew
   const visible = video.clips.filter((c) => !c.hidden && !c.ignored)
   const collapsed = video.clips.filter((c) => c.hidden || c.ignored)
   const toReview = video.clips.filter((c) => c.status === 'suggested' && !c.ignored).length
@@ -104,7 +109,7 @@ export default function VideoCard({ video, expanded, onToggle, onAction, toggleR
       className="relative w-full max-w-[744px] rounded-[14px] border border-[#797979] bg-white shadow-[5px_5px_2.5px_rgba(0,0,0,0.15)]"
     >
       {/* Everything under the overlay is inert until the info is reviewed. */}
-      <div inert={locked} aria-hidden={locked || undefined} className={processing ? 'opacity-60' : ''}>
+      <div inert={locked} aria-hidden={locked || undefined} >
         <div className="relative pt-[20px] pl-[13px] pr-[20px] pb-[20px] min-h-[173px]">
           <div className="flex justify-between gap-[16px] max-md:flex-col max-md:gap-[2px]">
             <h3 id={headingId} className="text-[20px] leading-[23px] font-normal">
@@ -187,15 +192,6 @@ export default function VideoCard({ video, expanded, onToggle, onAction, toggleR
           >
             Review suggested information
           </Button>
-        </div>
-      )}
-      {processing && (
-        <div className="absolute inset-0 rounded-[14px] bg-[#EFEFEF]/80 grid place-items-center text-center px-[24px]">
-          <p role="status" className="text-[15px] leading-[19px] text-[#333]">
-            <span className="font-bold">{video.title}</span>
-            <br />
-            Digitized. Our AI is still finding moments in this video. Check back soon.
-          </p>
         </div>
       )}
     </article>
