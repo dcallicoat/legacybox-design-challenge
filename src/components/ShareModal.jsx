@@ -114,7 +114,6 @@ export default function ShareModal({ video, clip, onClose, onShared, onCopied })
                 >
                   <Checkbox checked={on} />
                   <span className="text-[17px] text-black">{p.name}</span>
-                  <span className="text-[13px] text-[#5f5f5f]">{p.detail}</span>
                 </button>
               )
             })}
