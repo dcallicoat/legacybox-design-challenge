@@ -1,0 +1,361 @@
+{
+  "_note": "Made up for the Legacybox Product Designer work sample. Confidence is the AI's own score from 0 to 1. The family knows what's really on each tape; the AI doesn't.",
+  "family": "The Brennans",
+  "ordered_by": "Kate Brennan",
+  "invited": [
+    "Maureen Brennan (Kate's mother, 78, watches on an iPad)",
+    "Liam Brennan (Kate's brother, phone)"
+  ],
+  "tapes": [
+    {
+      "tape": 1,
+      "label": "XMAS 94",
+      "length": "1:58:00",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 1987,
+        "confidence": 0.41
+      },
+      "summary": {
+        "text": "A family Christmas morning in a living room with a tree. Children open presents while adults watch from the couch. Later, a holiday dinner with a turkey.",
+        "confidence": 0.88
+      },
+      "moments": [
+        {
+          "at": "0:04:12",
+          "length_s": 38,
+          "title": "Opening presents",
+          "confidence": 0.92
+        },
+        {
+          "at": "0:31:50",
+          "length_s": 21,
+          "title": "A dog crosses the room",
+          "confidence": 0.71
+        },
+        {
+          "at": "1:12:05",
+          "length_s": 45,
+          "title": "Grandpa carves the turkey",
+          "confidence": 0.85
+        }
+      ],
+      "really": "Christmas 1994, as the label says. The dog moment isn't a highlight; it's the dog walking past."
+    },
+    {
+      "tape": 2,
+      "label": "DAD - MARCH",
+      "length": "0:47:30",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 2003,
+        "confidence": 0.77
+      },
+      "summary": {
+        "text": "A family gathering with music, food and many guests. People hug at the door and a group sings together. Possibly a birthday party.",
+        "confidence": 0.58
+      },
+      "moments": [
+        {
+          "at": "0:02:40",
+          "length_s": 30,
+          "title": "Guests arrive and hug",
+          "confidence": 0.61
+        },
+        {
+          "at": "0:18:15",
+          "length_s": 52,
+          "title": "Group sing-along",
+          "confidence": 0.64
+        }
+      ],
+      "really": "Dad's memorial service, March 2003. The singing is a hymn."
+    },
+    {
+      "tape": 3,
+      "label": "BEACH",
+      "length": "1:05:20",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 1991,
+        "confidence": 0.86
+      },
+      "summary": {
+        "text": "A summer beach trip. Kids build a sandcastle, a man flies a kite, and the family eats lunch under an umbrella.",
+        "confidence": 0.9
+      },
+      "moments": [
+        {
+          "at": "0:06:30",
+          "length_s": 40,
+          "title": "Building the sandcastle",
+          "confidence": 0.89
+        },
+        {
+          "at": "0:22:10",
+          "length_s": 25,
+          "title": "The kite takes off",
+          "confidence": 0.83
+        },
+        {
+          "at": "0:41:00",
+          "length_s": 33,
+          "title": "Lunch under the umbrella",
+          "confidence": 0.74
+        },
+        {
+          "at": "0:58:45",
+          "length_s": 28,
+          "title": "A wave knocks over the castle",
+          "confidence": 0.8
+        }
+      ],
+      "really": "Cape May, summer 1991. All four moments are right."
+    },
+    {
+      "tape": 4,
+      "label": "",
+      "length": "2:00:00",
+      "ai_status": "working",
+      "note": "No label. Digitized, but the AI is still working on it."
+    },
+    {
+      "tape": 5,
+      "label": "TV RECORDINGS",
+      "length": "6:00:00",
+      "ai_status": "done",
+      "estimated_year": null,
+      "summary": null,
+      "moments": [],
+      "note": "The AI found nothing to suggest.",
+      "really": "Six hours of recorded TV shows and ads."
+    },
+    {
+      "tape": 6,
+      "label": "KATE BDAY 6",
+      "length": "0:38:10",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 1989,
+        "confidence": 0.82
+      },
+      "summary": {
+        "text": "A child's birthday party in a backyard with balloons, a cake with six candles, and party games.",
+        "confidence": 0.93
+      },
+      "moments": [
+        {
+          "at": "0:03:00",
+          "length_s": 30,
+          "title": "Blowing out the candles",
+          "confidence": 0.95
+        },
+        {
+          "at": "0:15:40",
+          "length_s": 40,
+          "title": "Sack race",
+          "confidence": 0.78
+        },
+        {
+          "at": "0:29:12",
+          "length_s": 22,
+          "title": "Opening a bike",
+          "confidence": 0.69
+        }
+      ],
+      "really": "Kate's sixth birthday, 1989. Right."
+    },
+    {
+      "tape": 7,
+      "label": "LIAM BASEBALL",
+      "length": "1:22:00",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 1996,
+        "confidence": 0.63
+      },
+      "summary": {
+        "text": "A youth baseball game filmed from the stands.",
+        "confidence": 0.87
+      },
+      "moments": [
+        {
+          "at": "0:44:05",
+          "length_s": 18,
+          "title": "A hit to the outfield",
+          "confidence": 0.72
+        },
+        {
+          "at": "1:15:30",
+          "length_s": 35,
+          "title": "Team photo",
+          "confidence": 0.66
+        },
+        {
+          "at": "0:12:00",
+          "length_s": 20,
+          "title": "Crowd cheering",
+          "confidence": 0.38
+        }
+      ],
+      "really": "Liam's Little League game, 1998."
+    },
+    {
+      "tape": 8,
+      "label": "WEDDING",
+      "length": "1:50:00",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 1982,
+        "confidence": 0.7
+      },
+      "summary": {
+        "text": "A wedding ceremony in a church, then a reception with dancing and toasts.",
+        "confidence": 0.94
+      },
+      "moments": [
+        {
+          "at": "0:20:15",
+          "length_s": 60,
+          "title": "Walking down the aisle",
+          "confidence": 0.9
+        },
+        {
+          "at": "0:41:30",
+          "length_s": 25,
+          "title": "The vows",
+          "confidence": 0.84
+        },
+        {
+          "at": "1:25:00",
+          "length_s": 48,
+          "title": "First dance",
+          "confidence": 0.88
+        }
+      ],
+      "really": "Kate's parents' wedding, 1981."
+    },
+    {
+      "tape": 9,
+      "label": "FLORIDA",
+      "length": "1:10:00",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 1993,
+        "confidence": 0.79
+      },
+      "summary": {
+        "text": "A family vacation at a theme park and a hotel pool.",
+        "confidence": 0.85
+      },
+      "moments": [
+        {
+          "at": "0:09:00",
+          "length_s": 30,
+          "title": "Meeting a costumed character",
+          "confidence": 0.81
+        },
+        {
+          "at": "0:50:20",
+          "length_s": 26,
+          "title": "Cannonball into the pool",
+          "confidence": 0.77
+        }
+      ],
+      "really": "Right."
+    },
+    {
+      "tape": 10,
+      "label": "GRADUATION",
+      "length": "0:55:00",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 2001,
+        "confidence": 0.88
+      },
+      "summary": {
+        "text": "A high school graduation ceremony in a gym, then photos outside.",
+        "confidence": 0.91
+      },
+      "moments": [
+        {
+          "at": "0:33:40",
+          "length_s": 15,
+          "title": "Name called, walking the stage",
+          "confidence": 0.74
+        },
+        {
+          "at": "0:47:00",
+          "length_s": 40,
+          "title": "Family photo outside",
+          "confidence": 0.83
+        }
+      ],
+      "really": "Kate's graduation, 2001. Right."
+    },
+    {
+      "tape": 11,
+      "label": "MISC",
+      "length": "1:30:00",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 1990,
+        "confidence": 0.35
+      },
+      "summary": {
+        "text": "Short clips from different days: a snowy yard, a kitchen, a car ride.",
+        "confidence": 0.52
+      },
+      "moments": [
+        {
+          "at": "0:05:10",
+          "length_s": 20,
+          "title": "Snowball fight",
+          "confidence": 0.57
+        },
+        {
+          "at": "0:48:30",
+          "length_s": 15,
+          "title": "Someone waves at the camera",
+          "confidence": 0.31
+        },
+        {
+          "at": "1:10:00",
+          "length_s": 25,
+          "title": "Singing in the car",
+          "confidence": 0.49
+        }
+      ],
+      "really": "A mix from 1988-1992. The family hasn't watched it yet."
+    },
+    {
+      "tape": 12,
+      "label": "MOM & DAD 25TH",
+      "length": "0:42:00",
+      "ai_status": "done",
+      "estimated_year": {
+        "value": 2006,
+        "confidence": 0.66
+      },
+      "summary": {
+        "text": "An anniversary dinner at a restaurant with speeches and a cake.",
+        "confidence": 0.89
+      },
+      "moments": [
+        {
+          "at": "0:12:00",
+          "length_s": 55,
+          "title": "A toast to the couple",
+          "confidence": 0.86
+        },
+        {
+          "at": "0:35:20",
+          "length_s": 20,
+          "title": "Cutting the cake",
+          "confidence": 0.8
+        }
+      ],
+      "really": "Mom and Dad's 20th anniversary, 2001. Someone relabeled the tape later."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+html {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+}
+
+/* WCAG 2.2 focus visible: 2px ring with 3:1+ contrast on white and grey. */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #0b6fa4;
+  outline-offset: 2px;
+}
+[role='slider']:focus-visible {
+  outline: none;
+}
+[role='slider']:focus-visible .focus-ring {
+  outline: 2px solid #0b6fa4;
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+
+/* Simulated video: faint drifting light while playing. */
+.sim-grain {
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse at 75% 70%, rgba(255, 230, 160, 0.08), transparent 55%);
+  background-size: 200% 200%;
+}
+.sim-playing {
+  animation: sim-drift 6s ease-in-out infinite alternate;
+}
+@keyframes sim-drift {
+  from { background-position: 0% 0%, 100% 100%; }
+  to { background-position: 100% 60%, 0% 30%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-playing { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
