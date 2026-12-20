@@ -68,11 +68,11 @@ export default function ProcessingCard({ video, onAction }) {
       aria-labelledby={headingId}
       className="relative w-full max-w-[744px] rounded-[14px] border border-[#797979] bg-white shadow-[5px_5px_2.5px_rgba(0,0,0,0.15)]"
     >
+      {/* Card content is covered and unreachable until the AI finishes, like the New Video state. */}
+      <div inert aria-hidden="true">
       <div className="relative pt-[20px] pl-[13px] pr-[20px] pb-[20px] min-h-[173px]">
         <div className="flex justify-between gap-[16px] max-md:flex-col max-md:gap-[2px]">
-          <h3 id={headingId} className="text-[20px] leading-[23px] font-normal">
-            {video.title}
-          </h3>
+          <p className="text-[20px] leading-[23px]">{video.title}</p>
           <p className="text-[15px] leading-[17px] mt-[3px] whitespace-pre text-right max-md:text-left">
             {formatDuration(video.length)}    Digitized
           </p>
@@ -95,37 +95,42 @@ export default function ProcessingCard({ video, onAction }) {
         <PlayToggle size={50} label={`Play ${video.title}`} onClick={() => onAction('play')} className="absolute right-[20px] bottom-[20px]" />
       </div>
 
-      <div className="border-t border-[#797979]" />
-      <div className="flex gap-[19px] pt-[16px] pb-[20px] pl-[16px] pr-[20px] max-md:flex-col max-md:gap-[12px]">
-        <div className="relative w-[140px] h-[101px] shrink-0 border-2 border-[#FFE561] bg-[#D7D7D7]">
-          <TapeScan />
-          <span className="absolute left-0 right-0 bottom-0 h-[21px] -mx-[2px] -mb-[2px] px-[6px] text-[11px] leading-[21px] whitespace-nowrap bg-[#FFE561] text-[#333]">
-            Finding moments…
-          </span>
-        </div>
-        <div className="flex flex-col justify-center flex-1 min-w-0">
-          <p id={labelId} className="text-[15px] leading-[17px]">
-            <span className="font-bold">Finding suggested clips</span>
-            <span className="ml-[10px]">Clips will appear here for you to approve.</span>
-          </p>
-          <div
-            role="progressbar"
-            aria-labelledby={labelId}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
-            aria-valuetext={`${progress}% done, about ${minutesLeft} minutes left`}
-            className="relative mt-[14px] h-[9px] rounded-[4px] bg-[#D7D7D7] overflow-hidden"
-          >
-            <div
-              className="progress-fill absolute inset-y-0 left-0 rounded-[4px] bg-[#63A103] transition-[width] duration-700 motion-reduce:transition-none"
-              style={{ width: `${progress}%` }}
-            />
+      </div>
+
+      <div className="absolute inset-0 rounded-[14px] bg-[#FFF7CD] flex items-center justify-center px-[24px] py-[16px]">
+        <div className="flex items-center gap-[19px] w-full max-w-[560px] max-md:flex-col max-md:gap-[10px]">
+          <div className="relative w-[140px] h-[101px] shrink-0 border-2 border-[#FFE561] bg-[#D7D7D7]">
+            <TapeScan />
+            <span className="absolute left-0 right-0 bottom-0 h-[21px] -mx-[2px] -mb-[2px] px-[6px] text-[11px] leading-[21px] whitespace-nowrap bg-[#FFE561] text-[#333]">
+              Finding moments…
+            </span>
           </div>
-          <p className="mt-[8px] text-[15px] leading-[17px] flex justify-between tabular-nums" aria-hidden="true">
-            <span>{progress}%</span>
-            <span>About {minutesLeft} min left</span>
-          </p>
+          <div className="flex flex-col justify-center flex-1 min-w-0 w-full">
+            <h3 id={headingId} className="text-[20px] leading-[23px] font-normal">
+              {video.title}
+            </h3>
+            <p id={labelId} className="mt-[6px] text-[15px] leading-[17px]">
+              Digitized and safe. Our AI is finding suggested clips.
+            </p>
+            <div
+              role="progressbar"
+              aria-labelledby={labelId}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+              aria-valuetext={`${progress}% done, about ${minutesLeft} minutes left`}
+              className="relative mt-[12px] h-[9px] rounded-[4px] bg-[#D7D7D7] overflow-hidden"
+            >
+              <div
+                className="progress-fill absolute inset-y-0 left-0 rounded-[4px] bg-[#63A103] transition-[width] duration-700 motion-reduce:transition-none"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <p className="mt-[8px] text-[15px] leading-[17px] flex justify-between tabular-nums" aria-hidden="true">
+              <span>{progress}%</span>
+              <span>About {minutesLeft} min left</span>
+            </p>
+          </div>
         </div>
       </div>
     </article>
